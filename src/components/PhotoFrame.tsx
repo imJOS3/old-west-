@@ -10,6 +10,7 @@ type PhotoFrameProps = {
   children?: React.ReactNode
 }
 
+/** Decorative brass-framed image used across the gallery, team and services. */
 export default function PhotoFrame({
   src,
   alt,
