@@ -138,6 +138,23 @@ export const promoSchema = z
   })
   .nullable()
 
+/**
+ * Per-barber visual "signature" shown in the profile modal. Stored in data so
+ * new barbers get their own look without touching the component. `border` and
+ * `icon` pick from the styles the component already draws; add a new one there
+ * only to introduce a style none of them cover.
+ */
+export const barberSignatureSchema = z.object({
+  /** Accent colour (hex). Overrides the brand primary inside this barber's modal. */
+  accent: hexColor,
+  /** Photo border treatment. */
+  border: z.enum(['fade', 'pole', 'diagonal']),
+  /** Signature icon shown by the specialty. */
+  icon: z.enum(['razor', 'scissors', 'machine']),
+  /** Nickname stamp, e.g. "El Preciso". */
+  seal: z.string().min(1),
+})
+
 export const barberSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -159,21 +176,14 @@ export const barberSchema = z.object({
   trajectory: z.string().optional(),
   /** Titles, courses, awards. */
   certifications: z.array(z.string()).optional(),
-  /** Visual style of this barber's modal. */
-  variant: z.enum(['editorial', 'classic', 'minimal']).optional(),
-})
-
-export const galleryItemSchema = z.object({
-  src: z.string().min(1),
-  alt: z.string().min(1),
-  /**
-   * When present, this item is a before/after pair: `before` is the "before"
-   * image and `src` is the "after" image, shown with a comparison slider.
-   */
-  before: z
+  /** Per-barber visual signature for the modal (accent, border, icon, seal). */
+  signature: barberSignatureSchema.optional(),
+  /** Showcase cut for the "Cortes" section. Name/price/duration come from `serviceId`. */
+  featuredCut: z
     .object({
-      src: z.string().min(1),
-      alt: z.string().min(1),
+      serviceId: z.string().min(1),
+      before: z.object({ src: z.string().min(1), alt: z.string().min(1) }),
+      after: z.object({ src: z.string().min(1), alt: z.string().min(1) }),
     })
     .optional(),
 })
@@ -234,7 +244,6 @@ export const siteConfigSchema = z
     services: z.array(serviceSchema).min(1),
     promo: promoSchema,
     barbers: z.array(barberSchema).min(1),
-    gallery: z.array(galleryItemSchema),
     /** Photos of the shop space; the "El local" section hides when empty. */
     venue: z.array(venueImageSchema).default([]),
     testimonials: z.array(testimonialSchema),
@@ -268,6 +277,14 @@ export const siteConfigSchema = z
           })
         }
       })
+
+      if (barber.featuredCut && !serviceIds.has(barber.featuredCut.serviceId)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['barbers', barberIndex, 'featuredCut', 'serviceId'],
+          message: `El corte destacado de "${barber.name}" referencia un servicio inexistente: "${barber.featuredCut.serviceId}"`,
+        })
+      }
     })
   })
 
@@ -279,7 +296,6 @@ export type WeekdayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
 export type Service = z.infer<typeof serviceSchema>
 export type Promo = z.infer<typeof promoSchema>
 export type Barber = z.infer<typeof barberSchema>
-export type GalleryItem = z.infer<typeof galleryItemSchema>
 export type Testimonial = z.infer<typeof testimonialSchema>
 export type Feature = z.infer<typeof featureSchema>
 export type Step = z.infer<typeof stepSchema>

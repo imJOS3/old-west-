@@ -1,13 +1,14 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import Image from 'next/image'
 
 type ImageRef = { src: string; alt: string }
 
 /**
- * Accessible before/after comparison. A range input (keyboard-operable) drives
- * the reveal position; the "before" image is clipped over the "after" image.
+ * Accessible before/after comparison. Drag the divider on the image (mouse,
+ * touch, pen) or use the range bar below (keyboard-operable). The "before"
+ * image is clipped over the "after" image.
  */
 export default function BeforeAfterSlider({
   before,
@@ -18,44 +19,79 @@ export default function BeforeAfterSlider({
 }) {
   const [position, setPosition] = useState(50)
   const inputId = useId()
+  const trackRef = useRef<HTMLDivElement>(null)
+  const dragging = useRef(false)
+
+  // Drag the divider directly on the image (mouse, touch and pen via pointer events).
+  function setFromClientX(clientX: number) {
+    const el = trackRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    setPosition(Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100)))
+  }
 
   return (
     <figure className="group relative">
-      <div className="relative aspect-[4/5] select-none overflow-hidden rounded-lg border border-border">
-        <Image
-          src={after.src}
-          alt={after.alt}
-          fill
-          sizes="(min-width: 768px) 33vw, 50vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+      <div className="photo-frame relative">
+        <span className="photo-frame-corner photo-frame-corner-tl" />
+        <span className="photo-frame-corner photo-frame-corner-tr" />
+        <span className="photo-frame-corner photo-frame-corner-bl" />
+        <span className="photo-frame-corner photo-frame-corner-br" />
+        <div
+          ref={trackRef}
+          onPointerDown={(e) => {
+            dragging.current = true
+            e.currentTarget.setPointerCapture(e.pointerId)
+            setFromClientX(e.clientX)
+          }}
+          onPointerMove={(e) => {
+            if (dragging.current) setFromClientX(e.clientX)
+          }}
+          onPointerUp={() => {
+            dragging.current = false
+          }}
+          onPointerCancel={() => {
+            dragging.current = false
+          }}
+          className="photo-frame-inner relative aspect-[4/5] touch-none select-none overflow-hidden"
+        >
           <Image
-            src={before.src}
-            alt={before.alt}
+            src={after.src}
+            alt={after.alt}
             fill
+            draggable={false}
             sizes="(min-width: 768px) 33vw, 50vw"
             className="object-cover"
           />
-        </div>
+          <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+            <Image
+              src={before.src}
+              alt={before.alt}
+              fill
+              draggable={false}
+              sizes="(min-width: 768px) 33vw, 50vw"
+              className="object-cover"
+            />
+          </div>
 
-        {/* Divider */}
-        <div
-          className="pointer-events-none absolute inset-y-0 w-0.5 bg-primary"
-          style={{ left: `${position}%` }}
-          aria-hidden="true"
-        >
-          <span className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-background text-xs">
-            ↔
+          {/* Divider */}
+          <div
+            className="pointer-events-none absolute inset-y-0 w-0.5 bg-primary"
+            style={{ left: `${position}%` }}
+            aria-hidden="true"
+          >
+            <span className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-background text-xs">
+              ↔
+            </span>
+          </div>
+
+          <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-background/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-foreground">
+            Antes
+          </span>
+          <span className="pointer-events-none absolute bottom-2 right-2 rounded bg-primary/90 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-background">
+            Después
           </span>
         </div>
-
-        <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-background/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-foreground">
-          Antes
-        </span>
-        <span className="pointer-events-none absolute bottom-2 right-2 rounded bg-primary/90 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-background">
-          Después
-        </span>
       </div>
 
       <label htmlFor={inputId} className="sr-only">
