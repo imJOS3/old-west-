@@ -171,8 +171,14 @@ export const siteConfig = defineSiteConfig({
     },
   ],
 
-  // Photos of the shop space ("El local"). TODO: add more real photos of your local.
-  venue: [{ src: '/images/barberia-interior.jpg', alt: 'Interior de la barbería El Corte' }],
+  // Photos of the shop space ("El local"). Shown as a carousel when there is
+  // more than one. TODO: replace the placeholders with real photos of your local.
+  venue: [
+    { src: '/images/barberia-interior.jpg', alt: 'Interior de la barbería El Corte' },
+    { src: '/images/barberos/carlos.jpg', alt: 'Nuestro equipo en acción' }, // TODO: replace
+    { src: '/images/cortes/fade-barba.jpg', alt: 'Detalle de un servicio' }, // TODO: replace
+    { src: '/images/barberos/miguel.jpg', alt: 'Ambiente de la barbería' }, // TODO: replace
+  ],
 
   // TODO: replace these example testimonials with real client reviews.
   testimonials: [
