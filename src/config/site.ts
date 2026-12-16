@@ -129,6 +129,7 @@ export const siteConfig = defineSiteConfig({
     expiresAt: '2027-01-31', // TODO: replace
   },
 
+  // TODO: replace the example bios/ages/trajectories below with real info.
   barbers: [
     {
       id: 'carlos',
@@ -137,6 +138,18 @@ export const siteConfig = defineSiteConfig({
       photo: '/images/barberos/carlos.jpg',
       instagram: 'https://instagram.com/elcortebarberia', // TODO: replace
       serviceIds: ['corte-clasico', 'fade-barba', 'afeitado-clasico'],
+      age: 32,
+      city: 'Cali, radicado en Bogotá',
+      bio: 'Barbero de oficio desde los 18. Se obsesiona con los degradados de precisión y el perfilado de barba con navaja.',
+      experienceYears: 14,
+      trajectory:
+        'Empezó en una barbería de barrio en Cali y se formó con maestros de la vieja escuela. Hoy lidera el equipo de El Corte y dicta talleres de fade.',
+      certifications: [
+        'Técnico en Barbería — Academia de Barberos',
+        'Certificación en afeitado clásico con navaja',
+        'Taller avanzado de degradados',
+      ],
+      variant: 'editorial',
     },
     {
       id: 'andres',
@@ -144,13 +157,32 @@ export const siteConfig = defineSiteConfig({
       specialty: 'Corte clásico',
       photo: '/images/barberos/andres.jpg',
       serviceIds: ['corte-clasico', 'afeitado-clasico'],
+      age: 28,
+      city: 'Tunja, radicado en Bogotá',
+      bio: 'Amante del corte clásico y del detalle atemporal. Para él, cada corte es también una buena conversación.',
+      experienceYears: 8,
+      trajectory:
+        'Formado en peluquería tradicional, perfeccionó la tijera y el ritual del afeitado con toalla caliente. Lo recomiendan por su trato cercano.',
+      certifications: ['Diplomado en peluquería clásica', 'Curso de afeitado con navaja'],
+      variant: 'classic',
     },
     {
       id: 'miguel',
       name: 'Miguel Soto',
       specialty: 'Diseño y líneas',
-      photo: '/images/barberos/miguel.jpg',
+      photo: '/images/cortes/diseno-linea.jpg', // TODO: replace with a real photo of Miguel
       serviceIds: ['corte-clasico', 'diseno-lineas', 'fade-barba'],
+      age: 25,
+      city: 'Pereira, radicado en Bogotá',
+      bio: 'El más joven del equipo y el más atrevido: diseños, líneas y estilos urbanos que marcan tendencia.',
+      experienceYears: 6,
+      trajectory:
+        'Autodidacta que creció viendo tutoriales y hoy compite en eventos de barbería. Especialista en diseños personalizados a navaja.',
+      certifications: [
+        '1er lugar — Batalla de Barberos 2024',
+        'Curso de freestyle y diseño capilar',
+      ],
+      variant: 'minimal',
     },
   ],
 

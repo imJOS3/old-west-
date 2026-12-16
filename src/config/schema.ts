@@ -147,6 +147,20 @@ export const barberSchema = z.object({
   instagram: z.string().url().optional(),
   /** Ids of the services this barber performs. Empty = all services. */
   serviceIds: z.array(z.string()).default([]),
+  // —— Optional profile shown in the "Conocer más" modal ——
+  age: z.number().int().positive().optional(),
+  /** Where they are from / based. */
+  city: z.string().optional(),
+  /** Short "who they are" bio. */
+  bio: z.string().optional(),
+  /** Years of experience. */
+  experienceYears: z.number().int().nonnegative().optional(),
+  /** Career story / trajectory. */
+  trajectory: z.string().optional(),
+  /** Titles, courses, awards. */
+  certifications: z.array(z.string()).optional(),
+  /** Visual style of this barber's modal. */
+  variant: z.enum(['editorial', 'classic', 'minimal']).optional(),
 })
 
 export const galleryItemSchema = z.object({
