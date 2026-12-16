@@ -149,7 +149,13 @@ export const siteConfig = defineSiteConfig({
         'Certificación en afeitado clásico con navaja',
         'Taller avanzado de degradados',
       ],
-      variant: 'editorial',
+      signature: { accent: '#C9A227', border: 'fade', icon: 'razor', seal: 'El Preciso' },
+      // TODO: replace with a real before/after pair of one of Carlos' cuts.
+      featuredCut: {
+        serviceId: 'fade-barba',
+        before: { src: '/images/cortes/textura.jpg', alt: 'Antes del corte con Carlos' },
+        after: { src: '/images/cortes/fade-barba.jpg', alt: 'Después: fade con barba perfilada' },
+      },
     },
     {
       id: 'andres',
@@ -164,7 +170,13 @@ export const siteConfig = defineSiteConfig({
       trajectory:
         'Formado en peluquería tradicional, perfeccionó la tijera y el ritual del afeitado con toalla caliente. Lo recomiendan por su trato cercano.',
       certifications: ['Diplomado en peluquería clásica', 'Curso de afeitado con navaja'],
-      variant: 'classic',
+      signature: { accent: '#A63D40', border: 'pole', icon: 'scissors', seal: 'El Clásico' },
+      // TODO: replace with a real before/after pair of one of Andrés' cuts.
+      featuredCut: {
+        serviceId: 'corte-clasico',
+        before: { src: '/images/cortes/pompadour.jpg', alt: 'Antes del corte con Andrés' },
+        after: { src: '/images/cortes/clasico-raya.jpg', alt: 'Después: corte clásico con raya' },
+      },
     },
     {
       id: 'miguel',
@@ -182,23 +194,12 @@ export const siteConfig = defineSiteConfig({
         '1er lugar — Batalla de Barberos 2024',
         'Curso de freestyle y diseño capilar',
       ],
-      variant: 'minimal',
-    },
-  ],
-
-  gallery: [
-    { src: '/images/cortes/fade-bajo.jpg', alt: 'Fade bajo por nuestro equipo' },
-    { src: '/images/cortes/diseno-linea.jpg', alt: 'Diseño con línea de precisión' },
-    { src: '/images/cortes/clasico-raya.jpg', alt: 'Corte clásico con raya marcada' },
-    { src: '/images/cortes/pompadour.jpg', alt: 'Pompadour con volumen' },
-    { src: '/images/cortes/textura.jpg', alt: 'Textura natural en la parte superior' },
-    // Before/after comparison. TODO: replace with a real before/after pair of the same client.
-    {
-      src: '/images/cortes/fade-barba.jpg',
-      alt: 'Después: fade alto con barba perfilada',
-      before: {
-        src: '/images/cortes/textura.jpg',
-        alt: 'Antes del corte',
+      signature: { accent: '#C7703D', border: 'diagonal', icon: 'machine', seal: 'El Artista' },
+      // TODO: replace with a real before/after pair of one of Miguel's cuts.
+      featuredCut: {
+        serviceId: 'diseno-lineas',
+        before: { src: '/images/cortes/clasico-raya.jpg', alt: 'Antes del corte con Miguel' },
+        after: { src: '/images/cortes/diseno-linea.jpg', alt: 'Después: diseño con líneas' },
       },
     },
   ],

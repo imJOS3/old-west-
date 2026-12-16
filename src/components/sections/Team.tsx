@@ -18,7 +18,7 @@ export default function Team() {
     experienceYears: b.experienceYears,
     trajectory: b.trajectory,
     certifications: b.certifications,
-    variant: b.variant,
+    signature: b.signature,
   }))
 
   return (
