@@ -1,44 +1,36 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import type { ReactNode } from 'react'
 
-export default function Reveal({
-  children,
-  delay = 0,
-  className = '',
-}: {
-  children: React.ReactNode
+type RevealProps = {
+  children: ReactNode
+  /** Entrance delay in milliseconds. */
   delay?: number
   className?: string
-}) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
+}
 
-  useEffect(() => {
-    const node = ref.current
-    if (!node) return
+/**
+ * Subtle fade-up on scroll into view, powered by `motion`. Honours
+ * `prefers-reduced-motion`: when set, children render immediately with no
+ * animation.
+ */
+export default function Reveal({ children, delay = 0, className = '' }: RevealProps) {
+  const shouldReduceMotion = useReducedMotion()
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.15 }
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>
+  }
 
   return (
-    <div
-      ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, delay: delay / 1000, ease: 'easeOut' }}
     >
       {children}
-    </div>
+    </motion.div>
   )
 }
