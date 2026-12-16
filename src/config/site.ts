@@ -171,6 +171,9 @@ export const siteConfig = defineSiteConfig({
     },
   ],
 
+  // Photos of the shop space ("El local"). TODO: add more real photos of your local.
+  venue: [{ src: '/images/barberia-interior.jpg', alt: 'Interior de la barbería El Corte' }],
+
   // TODO: replace these example testimonials with real client reviews.
   testimonials: [
     {

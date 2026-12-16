@@ -4,6 +4,7 @@ import Services from '@/components/sections/Services'
 import WhyUs from '@/components/sections/WhyUs'
 import Team from '@/components/sections/Team'
 import Gallery from '@/components/sections/Gallery'
+import Venue from '@/components/sections/Venue'
 import HowItWorks from '@/components/sections/HowItWorks'
 import Testimonials from '@/components/sections/Testimonials'
 import LocationHours from '@/components/sections/LocationHours'
@@ -22,6 +23,7 @@ export default function HomePage() {
       <WhyUs />
       <Team />
       <Gallery />
+      <Venue />
       <HowItWorks />
       <Testimonials />
       <LocationHours />

@@ -204,6 +204,12 @@ export const heroSchema = z.object({
   image: z.string().min(1),
 })
 
+/** A photo of the shop space (the "El local" section). */
+export const venueImageSchema = z.object({
+  src: z.string().min(1),
+  alt: z.string().min(1),
+})
+
 export const siteConfigSchema = z
   .object({
     brand: brandSchema,
@@ -215,6 +221,8 @@ export const siteConfigSchema = z
     promo: promoSchema,
     barbers: z.array(barberSchema).min(1),
     gallery: z.array(galleryItemSchema),
+    /** Photos of the shop space; the "El local" section hides when empty. */
+    venue: z.array(venueImageSchema).default([]),
     testimonials: z.array(testimonialSchema),
     stats: z.object({
       averageRating: z.number().min(0).max(5),
@@ -264,6 +272,7 @@ export type Step = z.infer<typeof stepSchema>
 export type Faq = z.infer<typeof faqSchema>
 export type Seo = z.infer<typeof seoSchema>
 export type Hero = z.infer<typeof heroSchema>
+export type VenueImage = z.infer<typeof venueImageSchema>
 export type SiteConfig = z.infer<typeof siteConfigSchema>
 
 /** Parse and validate a raw config object, throwing a readable error on failure. */

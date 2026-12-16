@@ -143,6 +143,8 @@ export const barberiaNorteConfig = defineSiteConfig({
     { src: '/images/cortes/textura.jpg', alt: 'Textura natural' },
   ],
 
+  venue: [{ src: '/images/barberia-interior.jpg', alt: 'Interior de Barbería Norte' }],
+
   testimonials: [
     {
       name: 'Camilo A.',
