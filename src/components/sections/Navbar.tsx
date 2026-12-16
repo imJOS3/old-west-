@@ -55,7 +55,7 @@ export default function Navbar({ brandName, logoText, logo }: NavbarProps) {
         }`}
       >
         <Link
-          href={`#${SECTION_IDS.hero}`}
+          href={`/#${SECTION_IDS.hero}`}
           className="flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           {logo ? (
@@ -72,7 +72,7 @@ export default function Navbar({ brandName, logoText, logo }: NavbarProps) {
           )}
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-5 lg:gap-6 md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
