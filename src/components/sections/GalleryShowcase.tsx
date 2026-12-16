@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import BookingButton from '@/components/BookingButton'
 import { formatCop } from '@/lib/format'
 import BeforeAfterSlider from './BeforeAfterSlider'
@@ -31,35 +32,64 @@ export default function GalleryShowcase({ cuts }: { cuts: ShowcaseCut[] }) {
   }, [cuts])
 
   const cut = cuts[active]
+  const go = (delta: number) => setActive((i) => (i + delta + cuts.length) % cuts.length)
+  const arrowClass =
+    'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-foreground transition hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
   return (
     <div>
-      <div role="tablist" aria-label="Barberos" className="flex flex-wrap justify-center gap-2">
-        {cuts.map((c, i) => (
+      <div className="flex items-center justify-center gap-3">
+        {cuts.length > 1 ? (
           <button
-            key={c.barberId}
             type="button"
-            role="tab"
-            aria-selected={i === active}
-            onClick={() => setActive(i)}
-            className={`rounded-full px-5 py-2 font-mono text-sm uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-              i === active
-                ? 'bg-primary text-background'
-                : 'border border-border text-muted hover:border-primary hover:text-foreground'
-            }`}
+            onClick={() => go(-1)}
+            aria-label="Barbero anterior"
+            className={arrowClass}
           >
-            {c.barberName.split(' ')[0]}
+            <ChevronLeft size={20} />
           </button>
-        ))}
+        ) : null}
+
+        <div role="tablist" aria-label="Barberos" className="flex flex-wrap justify-center gap-2">
+          {cuts.map((c, i) => (
+            <button
+              key={c.barberId}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              onClick={() => setActive(i)}
+              className={`rounded-full px-5 py-2 font-mono text-sm uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                i === active
+                  ? 'bg-primary text-background'
+                  : 'border border-border text-muted hover:border-primary hover:text-foreground'
+              }`}
+            >
+              {c.barberName.split(' ')[0]}
+            </button>
+          ))}
+        </div>
+
+        {cuts.length > 1 ? (
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Barbero siguiente"
+            className={arrowClass}
+          >
+            <ChevronRight size={20} />
+          </button>
+        ) : null}
       </div>
 
       {/* key → re-mounts on tab change for a soft fade (honours reduced-motion). */}
       <div
         key={active}
         role="tabpanel"
-        className="animate-fade-up mt-8 grid gap-8 md:grid-cols-[3fr_2fr]"
+        className="animate-fade-up mt-8 grid items-center gap-8 md:grid-cols-[3fr_2fr]"
       >
-        <BeforeAfterSlider before={cut.before} after={cut.after} />
+        <div className="mx-auto w-full max-w-[min(52vh,480px)] sm:max-w-[min(64vh,680px)]">
+          <BeforeAfterSlider before={cut.before} after={cut.after} />
+        </div>
 
         <div className="flex flex-col justify-center">
           <p className="font-mono text-xs uppercase tracking-widest text-primary">

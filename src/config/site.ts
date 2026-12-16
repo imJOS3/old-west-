@@ -87,7 +87,7 @@ export const siteConfig = defineSiteConfig({
       durationMinutes: 20,
       featured: false,
       includes: ['Lavado y masaje capilar', 'Corte personalizado', 'Peinado final'],
-      image: '/images/cortes/clasico-raya.jpg',
+      image: '/images/cortes/diseno-linea.jpg',
     },
     {
       id: 'fade-barba',
@@ -117,7 +117,7 @@ export const siteConfig = defineSiteConfig({
       durationMinutes: 15,
       featured: false,
       includes: ['Líneas de precisión', 'Diseños personalizados', 'Acabado con navaja'],
-      image: '/images/cortes/diseno-linea.jpg',
+      image: '/images/barberos/carlos.jpg',
     },
   ],
 
@@ -153,8 +153,14 @@ export const siteConfig = defineSiteConfig({
       // TODO: replace with a real before/after pair of one of Carlos' cuts.
       featuredCut: {
         serviceId: 'fade-barba',
-        before: { src: '/images/cortes/textura.jpg', alt: 'Antes del corte con Carlos' },
-        after: { src: '/images/cortes/fade-barba.jpg', alt: 'Después: fade con barba perfilada' },
+        before: {
+          src: '/images/cortes/carlos-antes.jpg',
+          alt: 'Antes: cabello y barba sin arreglar',
+        },
+        after: {
+          src: '/images/cortes/carlos-despues.jpg',
+          alt: 'Después: fade con barba perfilada',
+        },
       },
     },
     {
@@ -174,8 +180,14 @@ export const siteConfig = defineSiteConfig({
       // TODO: replace with a real before/after pair of one of Andrés' cuts.
       featuredCut: {
         serviceId: 'corte-clasico',
-        before: { src: '/images/cortes/pompadour.jpg', alt: 'Antes del corte con Andrés' },
-        after: { src: '/images/cortes/clasico-raya.jpg', alt: 'Después: corte clásico con raya' },
+        before: {
+          src: '/images/cortes/andres-antes.jpg',
+          alt: 'Antes: cabello largo y descuidado',
+        },
+        after: {
+          src: '/images/cortes/andres-despues.jpg',
+          alt: 'Después: corte clásico peinado y barba definida',
+        },
       },
     },
     {
@@ -198,8 +210,14 @@ export const siteConfig = defineSiteConfig({
       // TODO: replace with a real before/after pair of one of Miguel's cuts.
       featuredCut: {
         serviceId: 'diseno-lineas',
-        before: { src: '/images/cortes/clasico-raya.jpg', alt: 'Antes del corte con Miguel' },
-        after: { src: '/images/cortes/diseno-linea.jpg', alt: 'Después: diseño con líneas' },
+        before: {
+          src: '/images/cortes/miguel-antes.jpg',
+          alt: 'Antes: rizos largos sin forma',
+        },
+        after: {
+          src: '/images/cortes/miguel-despues.jpg',
+          alt: 'Después: degradado con línea diseñada',
+        },
       },
     },
   ],
@@ -207,10 +225,18 @@ export const siteConfig = defineSiteConfig({
   // Photos of the shop space ("El local"). Shown as a carousel when there is
   // more than one. TODO: replace the placeholders with real photos of your local.
   venue: [
-    { src: '/images/barberia-interior.jpg', alt: 'Interior de la barbería El Corte' },
-    { src: '/images/barberos/carlos.jpg', alt: 'Nuestro equipo en acción' }, // TODO: replace
-    { src: '/images/cortes/fade-barba.jpg', alt: 'Detalle de un servicio' }, // TODO: replace
-    { src: '/images/barberos/miguel.jpg', alt: 'Ambiente de la barbería' }, // TODO: replace
+    {
+      src: '/images/barberia-interior.jpg',
+      alt: 'Interior de la barbería El Corte, con sillas clásicas y pared de ladrillo',
+    },
+    {
+      src: '/images/cortes/pompadour.jpg',
+      alt: 'Nuestra fila de sillas de barbero bajo luz cálida',
+    },
+    {
+      src: '/images/cortes/fade-bajo.jpg',
+      alt: 'Herramientas y productos listos para tu servicio',
+    },
   ],
 
   // TODO: replace these example testimonials with real client reviews.

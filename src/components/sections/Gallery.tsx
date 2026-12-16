@@ -28,7 +28,7 @@ export default function Gallery() {
   if (cuts.length === 0) return null
 
   return (
-    <section id={SECTION_IDS.gallery} className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16">
+    <section id={SECTION_IDS.gallery} className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12">
       <Reveal>
         <SectionHeading
           eyebrow="Galería"
@@ -36,7 +36,7 @@ export default function Gallery() {
           subtitle="Elige un barbero y desliza sobre la foto para ver el antes y el después de su mejor trabajo."
         />
       </Reveal>
-      <div className="mt-12">
+      <div className="mt-8">
         <GalleryShowcase cuts={cuts} />
       </div>
     </section>

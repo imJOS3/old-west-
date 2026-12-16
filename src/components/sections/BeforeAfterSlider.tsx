@@ -53,7 +53,7 @@ export default function BeforeAfterSlider({
           onPointerCancel={() => {
             dragging.current = false
           }}
-          className="photo-frame-inner relative aspect-[4/5] touch-none select-none overflow-hidden"
+          className="photo-frame-inner relative aspect-[1/1] touch-none select-none overflow-hidden"
         >
           <Image
             src={after.src}
