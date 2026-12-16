@@ -1,0 +1,17 @@
+---
+description: Barbershop landing template — core working rules
+alwaysApply: true
+---
+
+# Barbershop landing template — rules
+
+- **This is Next.js 16 with breaking changes.** Before using any Next.js API, read the relevant guide in `node_modules/next/dist/docs/`. Heed deprecation notices.
+- **All business content lives in `src/config/site.ts`** (validated by `src/config/schema.ts`). Never hard-code names, prices, services, barbers, hours, promo, testimonials, FAQ, location, socials, colours or fonts in components — read them from the config. Mark placeholder data `// TODO: replace`.
+- Colours/fonts come from the config: CSS variables via `src/lib/theme.ts`, mapped to Tailwind utilities by `@theme` in `globals.css`. Register fonts in `src/app/fonts.ts`.
+- **Server Components by default**; `'use client'` only for interaction. Client components receive config data as **props** — they must not import `src/config/site.ts` (keeps `zod`/config out of the client bundle).
+- Code, filenames and commits in **English**; all visible copy in **Spanish (Colombia)**.
+- Mobile-first, accessible (WCAG AA): visible focus, `alt`, labelled inputs, keyboard support, respect `prefers-reduced-motion`.
+- Images via `next/image`, fonts via `next/font`.
+- Never touch `.env*`/secrets; document new vars in `.env.example`; optional vars must be safe to omit.
+- Keep pure logic in `src/lib/*` with Vitest tests. WhatsApp booking is required; Resend email is optional and must never break a booking.
+- Before finishing a change, run `lint`, `typecheck`, `test` and `build`.

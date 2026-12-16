@@ -1,0 +1,9 @@
+.next
+node_modules
+public
+pnpm-lock.yaml
+package-lock.json
+*.md
+coverage
+playwright-report
+test-results
