@@ -92,7 +92,7 @@ export const siteConfig = defineSiteConfig({
     {
       id: 'fade-barba',
       name: 'Fade + Barba',
-      shortDescription: 'El combo completo para un look impecable de pies a cabeza.',
+      shortDescription: 'Corte y barba impecables en una sola visita.',
       priceCop: 40000,
       durationMinutes: 35,
       featured: true,

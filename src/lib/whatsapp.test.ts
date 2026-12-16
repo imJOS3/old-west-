@@ -28,6 +28,13 @@ describe('buildBookingMessage', () => {
       'con cualquier barbero disponible',
     )
   })
+
+  it('adds the promo price line only when a priceLabel is given', () => {
+    expect(buildBookingMessage(details)).not.toContain('Precio:')
+    expect(
+      buildBookingMessage({ ...details, priceLabel: '$ 34.000 (antes $ 40.000)' }),
+    ).toContain('Precio: $ 34.000 (antes $ 40.000). Soy Juan Pérez')
+  })
 })
 
 describe('normalizePhone', () => {

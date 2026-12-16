@@ -7,7 +7,7 @@ import type { Hours } from '@/config/schema'
 import { upcomingOpenDates, availableSlots } from '@/lib/availability'
 import { buildBookingWhatsappUrl, type BookingDetails } from '@/lib/whatsapp'
 import { buildIcsDataUrl, zonedTimeToUtc } from '@/lib/ics'
-import { formatCop, formatDateLong, formatDateShort } from '@/lib/format'
+import { capitalize, formatCop, formatDateLong, formatDateShort } from '@/lib/format'
 import { buttonClasses } from '@/components/ui'
 import { useMounted } from '@/components/useMounted'
 import { submitBooking } from '@/app/reservar/actions'
@@ -29,6 +29,9 @@ type BookingFlowProps = {
   locationLabel: string
   initialServiceId?: string
   initialBarberId?: string
+  /** When set and the chosen service matches, show/send the promotional price. */
+  promoServiceId?: string
+  promoPriceCop?: number
 }
 
 const STEP_LABELS = ['Servicio', 'Barbero', 'Fecha', 'Hora', 'Tus datos']
@@ -42,6 +45,8 @@ export default function BookingFlow({
   locationLabel,
   initialServiceId,
   initialBarberId,
+  promoServiceId,
+  promoPriceCop,
 }: BookingFlowProps) {
   const validInitialService = services.find((s) => s.id === initialServiceId)?.id
   const validInitialBarber = barbers.find((b) => b.id === initialBarberId)?.id
@@ -69,6 +74,15 @@ export default function BookingFlow({
   const now = useMemo(() => (mounted ? new Date() : null), [mounted])
 
   const service = services.find((s) => s.id === serviceId) ?? null
+
+  // Promotional price, only when the chosen service is the one on promo.
+  const promoPrice =
+    service && promoServiceId === service.id && promoPriceCop != null ? promoPriceCop : null
+  const priceLabel =
+    promoPrice != null && service
+      ? `${formatCop(promoPrice)} (antes ${formatCop(service.priceCop)})`
+      : null
+
   const eligibleBarbers = useMemo(
     () =>
       serviceId
@@ -140,6 +154,7 @@ export default function BookingFlow({
       time,
       customerName: name.trim(),
       phone: phone.trim(),
+      priceLabel: priceLabel ?? undefined,
     }
 
     // Open WhatsApp synchronously (within the click) so it isn't popup-blocked.
@@ -178,6 +193,7 @@ export default function BookingFlow({
         brandName={brandName}
         locationLabel={locationLabel}
         timezone={hours.timezone}
+        priceLabel={priceLabel}
         onReset={reset}
       />
     )
@@ -260,11 +276,11 @@ export default function BookingFlow({
                     data-testid="booking-date"
                     onClick={() => selectDate(d)}
                     aria-pressed={dateISO === d}
-                    className={`rounded-lg border p-3 font-mono text-sm capitalize transition hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    className={`rounded-lg border p-3 font-mono text-sm transition hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                       dateISO === d ? 'border-primary bg-surface-alt' : 'border-border'
                     }`}
                   >
-                    {formatDateShort(d)}
+                    {capitalize(formatDateShort(d))}
                   </button>
                 ))}
               </div>
@@ -315,7 +331,8 @@ export default function BookingFlow({
                 {' · '}
                 {barberName ?? 'Cualquier barbero'}
                 <br />
-                <span className="capitalize text-foreground">{formatDateLong(dateISO)}</span> a las{' '}
+                <span className="text-foreground">{capitalize(formatDateLong(dateISO))}</span> a
+                las{' '}
                 <span className="text-foreground">{time}</span>
               </p>
             ) : null}
@@ -478,6 +495,7 @@ function Confirmation({
   brandName,
   locationLabel,
   timezone,
+  priceLabel,
   onReset,
 }: {
   service: ServiceLite
@@ -490,6 +508,7 @@ function Confirmation({
   brandName: string
   locationLabel: string
   timezone: string
+  priceLabel: string | null
   onReset: () => void
 }) {
   const details: BookingDetails = {
@@ -499,6 +518,7 @@ function Confirmation({
     time,
     customerName: name,
     phone,
+    priceLabel: priceLabel ?? undefined,
   }
   const whatsappUrl = buildBookingWhatsappUrl(whatsappNumber, details)
   const icsUrl = buildIcsDataUrl({
@@ -522,9 +542,12 @@ function Confirmation({
 
       <div className="mt-6 rounded-xl border border-border bg-surface p-6 text-left">
         <dl className="space-y-2 text-sm">
-          <Row label="Servicio" value={`${service.name} · ${formatCop(service.priceCop)}`} />
+          <Row
+            label="Servicio"
+            value={`${service.name} · ${priceLabel ?? formatCop(service.priceCop)}`}
+          />
           <Row label="Barbero" value={barberName ?? 'Cualquier barbero disponible'} />
-          <Row label="Fecha" value={formatDateLong(dateISO)} />
+          <Row label="Fecha" value={capitalize(formatDateLong(dateISO))} />
           <Row label="Hora" value={time} />
           <Row label="A nombre de" value={`${name} · ${phone}`} />
         </dl>
