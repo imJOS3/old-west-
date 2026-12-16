@@ -1,36 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Rye&family=Alex+Brush&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
-@import "tailwindcss";
+@import 'tailwindcss';
 
+/*
+ * Brand tokens → Tailwind theme.
+ *
+ * The `--brand-*` custom properties are injected on <html> from the active
+ * config (see `src/lib/theme.ts` + `app/layout.tsx`). Here we map them to
+ * Tailwind's theme so utilities like `bg-primary`, `text-muted`, `font-display`
+ * resolve to the config's values. Change the config → the whole site restyles.
+ */
+@theme inline {
+  --color-background: var(--brand-background);
+  --color-foreground: var(--brand-foreground);
+  --color-primary: var(--brand-primary);
+  --color-accent: var(--brand-accent);
+  --color-surface: var(--brand-surface);
+  --color-surface-alt: var(--brand-surface-alt);
+  --color-muted: var(--brand-muted);
+  --color-border: var(--brand-border);
+
+  --font-display: var(--brand-font-display);
+  --font-body: var(--brand-font-body);
+  --font-script: var(--brand-font-script);
+  --font-mono: var(--brand-font-mono);
+}
+
+/* Fallback values so the page is styled even if inline injection is missing. */
 :root {
-  --color-ink: #15110D;
-  --color-surface: #221A14;
-  --color-surface-alt: #2C2119;
-  --color-parchment: #F3EDE0;
-  --color-muted: #A99880;
-  --color-brass: #C9A227;
-  --color-barber-red: #A13D3D;
-  --color-line: #3B2C22;
+  --brand-background: #15110d;
+  --brand-foreground: #f3ede0;
+  --brand-primary: #c9a227;
+  --brand-accent: #a13d3d;
+  --brand-surface: #221a14;
+  --brand-surface-alt: #2c2119;
+  --brand-muted: #a99880;
+  --brand-border: #3b2c22;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--color-ink);
-  color: var(--color-parchment);
-  font-family: 'Inter', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-family: 'Rye', serif;
-  letter-spacing: 0.02em;
-}
-
-.font-script {
-  font-family: 'Alex Brush', cursive;
-}
-
-.font-mono {
-  font-family: 'IBM Plex Mono', monospace;
-}
-
+/* Subtle diagonal canvas texture. */
 .texture-canvas {
   background-image: repeating-linear-gradient(
     135deg,
@@ -45,7 +62,7 @@ body {
   width: 48px;
   height: 48px;
   border-radius: 9999px;
-  border: 1.5px solid var(--color-brass);
+  border: 1.5px solid var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,15 +75,16 @@ body {
   }
 }
 
+/* Barber-pole stripe built from the brand accent + primary + foreground. */
 .barber-stripe {
   background-image: repeating-linear-gradient(
     45deg,
-    var(--color-barber-red) 0px,
-    var(--color-barber-red) 10px,
-    var(--color-brass) 10px,
-    var(--color-brass) 20px,
-    var(--color-parchment) 20px,
-    var(--color-parchment) 30px 
+    var(--color-accent) 0px,
+    var(--color-accent) 10px,
+    var(--color-primary) 10px,
+    var(--color-primary) 20px,
+    var(--color-foreground) 20px,
+    var(--color-foreground) 30px
   );
   background-size: 42px 42px;
 }
@@ -76,64 +94,76 @@ body {
 }
 
 @keyframes pole-spin {
-  from { background-position: 0 0; }
-  to { background-position: 42px 0; }
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 42px 0;
+  }
 }
 
-/* Entrada suave al cargar la página */
+/* Entrance animation used by the hero. */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-up {
   animation: fade-up 0.8s ease both;
 }
 
-/* Revelado al hacer scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Reacción al pasar el mouse sobre tarjetas */
+/* Card hover lift. */
 .hover-lift {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .hover-lift:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.5);
-  border-color: var(--color-brass);
+  border-color: var(--color-primary);
 }
 
+/* Decorative brass photo frame. */
 .photo-frame {
   position: relative;
   padding: 7px;
   background:
     linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
-    linear-gradient(135deg, #e8d48a, var(--color-brass), #7a5e12, var(--color-brass), #e8d48a) border-box;
+    linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--color-primary) 55%, white),
+        var(--color-primary),
+        color-mix(in srgb, var(--color-primary) 55%, black),
+        var(--color-primary),
+        color-mix(in srgb, var(--color-primary) 55%, white)
+      )
+      border-box;
   border: 1px solid transparent;
   box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.75);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .photo-frame:hover {
   transform: translateY(-6px);
   box-shadow:
-    0 20px 40px -18px rgba(201, 162, 39, 0.4),
+    0 20px 40px -18px color-mix(in srgb, var(--color-primary) 40%, transparent),
     0 14px 28px -12px rgba(0, 0, 0, 0.55);
 }
 
 .photo-frame-inner {
-  border: 1px solid rgba(201, 162, 39, 0.28);
-  background: var(--color-ink);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 28%, transparent);
+  background: var(--color-background);
 }
 
 .photo-frame-corner {
@@ -142,9 +172,11 @@ body {
   height: 18px;
   z-index: 4;
   pointer-events: none;
-  border-color: var(--color-brass);
+  border-color: var(--color-primary);
   border-style: solid;
-  transition: width 0.3s ease, height 0.3s ease;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease;
 }
 
 .photo-frame:hover .photo-frame-corner {
@@ -152,10 +184,26 @@ body {
   height: 26px;
 }
 
-.photo-frame-corner-tl { top: 1px; left: 1px; border-width: 2px 0 0 2px; }
-.photo-frame-corner-tr { top: 1px; right: 1px; border-width: 2px 2px 0 0; }
-.photo-frame-corner-bl { bottom: 1px; left: 1px; border-width: 0 0 2px 2px; }
-.photo-frame-corner-br { bottom: 1px; right: 1px; border-width: 0 2px 2px 0; }
+.photo-frame-corner-tl {
+  top: 1px;
+  left: 1px;
+  border-width: 2px 0 0 2px;
+}
+.photo-frame-corner-tr {
+  top: 1px;
+  right: 1px;
+  border-width: 2px 2px 0 0;
+}
+.photo-frame-corner-bl {
+  bottom: 1px;
+  left: 1px;
+  border-width: 0 0 2px 2px;
+}
+.photo-frame-corner-br {
+  bottom: 1px;
+  right: 1px;
+  border-width: 0 2px 2px 0;
+}
 
 .photo-shine {
   position: absolute;
@@ -165,9 +213,9 @@ body {
   background: linear-gradient(
     115deg,
     transparent 0%,
-    rgba(201, 162, 39, 0) 38%,
+    transparent 38%,
     rgba(255, 244, 214, 0.28) 50%,
-    rgba(201, 162, 39, 0) 62%,
+    transparent 62%,
     transparent 100%
   );
   transform: translateX(-120%) skewX(-18deg);
@@ -183,12 +231,12 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  box-shadow: inset 0 0 48px 10px rgba(21, 17, 13, 0.45);
+  box-shadow: inset 0 0 48px 10px color-mix(in srgb, var(--color-background) 65%, transparent);
   transition: box-shadow 0.4s ease;
 }
 
 .photo-frame:hover .photo-vignette {
-  box-shadow: inset 0 0 36px 8px rgba(201, 162, 39, 0.18);
+  box-shadow: inset 0 0 36px 8px color-mix(in srgb, var(--color-primary) 18%, transparent);
 }
 
 .photo-frame-stripe {
@@ -202,12 +250,12 @@ body {
   pointer-events: none;
   background-image: repeating-linear-gradient(
     45deg,
-    var(--color-barber-red) 0px,
-    var(--color-barber-red) 10px,
-    var(--color-brass) 10px,
-    var(--color-brass) 20px,
-    var(--color-parchment) 20px,
-    var(--color-parchment) 30px
+    var(--color-accent) 0px,
+    var(--color-accent) 10px,
+    var(--color-primary) 10px,
+    var(--color-primary) 20px,
+    var(--color-foreground) 20px,
+    var(--color-foreground) 30px
   );
   transition: opacity 0.3s ease;
 }
@@ -216,65 +264,26 @@ body {
   opacity: 1;
 }
 
-.barber-photo {
-  position: relative;
-  overflow: hidden;
-}
-
-.barber-photo::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(201, 162, 39, 0) 35%,
-    rgba(255, 244, 214, 0.5) 50%,
-    rgba(201, 162, 39, 0) 65%,
-    transparent 100%
-  );
-  transform: skewX(-20deg);
-  transition: left 0.7s ease;
-  pointer-events: none;
-}
-
-.group:hover .barber-photo::after {
-  left: 125%;
-}
-
-.barber-photo-glow {
-  transition: box-shadow 0.4s ease;
-}
-
-.group:hover .barber-photo-glow {
-  box-shadow: inset 0 0 40px 6px rgba(201, 162, 39, 0.35);
-}
-
+/* Respect users who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  .barber-stripe-animated,
-  .animate-fade-up {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
-  .hover-lift,
-  .photo-frame,
-  .photo-frame-corner,
-  .photo-shine,
-  .photo-vignette,
-  .photo-frame-stripe {
-    transition: none;
-  }
-  .photo-frame:hover {
+
+  .photo-frame:hover,
+  .hover-lift:hover {
     transform: none;
   }
-  .barber-photo::after,
+
   .photo-shine {
     display: none;
   }
