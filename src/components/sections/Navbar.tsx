@@ -101,11 +101,11 @@ export default function Navbar({ brandName, logoText, logo }: NavbarProps) {
 
       <div
         id="mobile-menu"
-        className={`overflow-hidden transition-all duration-300 md:hidden ${
-          menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        className={`absolute inset-x-0 top-full border-b border-border bg-background/95 backdrop-blur-md transition-all duration-300 md:hidden ${
+          menuOpen ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
         }`}
       >
-        <nav aria-label="Principal (móvil)" className="flex flex-col gap-2 px-4 pb-4 pt-1">
+        <nav aria-label="Principal (móvil)" className="flex flex-col gap-2 px-4 pb-4 pt-3">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}

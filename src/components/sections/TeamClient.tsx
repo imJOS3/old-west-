@@ -27,7 +27,9 @@ export default function TeamClient({ barbers }: { barbers: BarberProfile[] }) {
 
   const close = useCallback(() => {
     setOpenId(null)
-    lastTrigger.current?.focus()
+    // preventScroll: "Ver sus cortes" closes the modal and scrolls to #galeria;
+    // refocusing the trigger would otherwise scroll back up and cut that jump.
+    lastTrigger.current?.focus({ preventScroll: true })
   }, [])
 
   const active = barbers.find((b) => b.id === openId) ?? null

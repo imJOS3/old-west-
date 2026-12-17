@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import BookingButton from '@/components/BookingButton'
 import { formatCop } from '@/lib/format'
 import BeforeAfterSlider from './BeforeAfterSlider'
@@ -32,24 +31,10 @@ export default function GalleryShowcase({ cuts }: { cuts: ShowcaseCut[] }) {
   }, [cuts])
 
   const cut = cuts[active]
-  const go = (delta: number) => setActive((i) => (i + delta + cuts.length) % cuts.length)
-  const arrowClass =
-    'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-foreground transition hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
   return (
     <div>
       <div className="flex items-center justify-center gap-3">
-        {cuts.length > 1 ? (
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            aria-label="Barbero anterior"
-            className={arrowClass}
-          >
-            <ChevronLeft size={20} />
-          </button>
-        ) : null}
-
         <div role="tablist" aria-label="Barberos" className="flex flex-wrap justify-center gap-2">
           {cuts.map((c, i) => (
             <button
@@ -68,17 +53,6 @@ export default function GalleryShowcase({ cuts }: { cuts: ShowcaseCut[] }) {
             </button>
           ))}
         </div>
-
-        {cuts.length > 1 ? (
-          <button
-            type="button"
-            onClick={() => go(1)}
-            aria-label="Barbero siguiente"
-            className={arrowClass}
-          >
-            <ChevronRight size={20} />
-          </button>
-        ) : null}
       </div>
 
       {/* key → re-mounts on tab change for a soft fade (honours reduced-motion). */}

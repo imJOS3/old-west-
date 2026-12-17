@@ -7,13 +7,11 @@ import { siteConfig } from '@/config/site'
 import { buildBrandStyle } from '@/lib/theme'
 import { buildHairSalonJsonLd } from '@/lib/structured-data'
 import { buildWhatsappUrl } from '@/lib/whatsapp'
-import { formatCop } from '@/lib/format'
 import Navbar from '@/components/sections/Navbar'
 import SiteFooter from '@/components/sections/SiteFooter'
 import WhatsAppFab from '@/components/WhatsAppFab'
-import MobileBookingBar from '@/components/MobileBookingBar'
 
-const { brand, seo, contact, services } = siteConfig
+const { brand, seo, contact } = siteConfig
 
 export const metadata: Metadata = {
   metadataBase: new URL(seo.siteUrl),
@@ -57,7 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     contact.whatsapp,
     `Hola, quiero agendar una cita en ${brand.name}.`,
   )
-  const priceFrom = formatCop(Math.min(...services.map((s) => s.priceCop)))
 
   return (
     <html
@@ -66,11 +63,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       style={brandStyle}
       data-scroll-behavior="smooth"
     >
-      <body className="texture-canvas min-h-screen overflow-x-hidden pb-20 md:pb-0">
+      <body className="texture-canvas min-h-screen overflow-x-hidden">
         <Navbar brandName={brand.name} logoText={brand.logoText} logo={brand.logo} />
         {children}
         <SiteFooter />
-        <MobileBookingBar priceFrom={priceFrom} />
         <WhatsAppFab href={whatsappUrl} label="Escríbenos por WhatsApp" />
 
         <script

@@ -33,10 +33,7 @@ export default function Team() {
 
       <p className="mt-6 text-center text-sm text-muted">
         ¿Sin preferencia?{' '}
-        <a
-          href={`/#${SECTION_IDS.services}`}
-          className="text-primary underline-offset-4 hover:underline"
-        >
+        <a href="/reservar" className="text-primary underline-offset-4 hover:underline">
           Reserva con cualquier barbero disponible
         </a>
         .

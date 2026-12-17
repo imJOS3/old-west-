@@ -39,7 +39,12 @@ export default function Promo() {
                 Válido hasta el {formatDayMonth(promo.expiresAt)}
               </p>
             </div>
-            <BookingButton section="promo" serviceId={service.id} className="shrink-0 px-6 py-3">
+            <BookingButton
+              section="promo"
+              serviceId={service.id}
+              promo
+              className="shrink-0 px-6 py-3"
+            >
               Aprovechar promo
             </BookingButton>
           </div>
