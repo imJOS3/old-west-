@@ -15,7 +15,7 @@ type RevealProps = {
  * `prefers-reduced-motion`: when set, children render immediately with no
  * animation.
  */
-export default function Reveal({ children, delay = 0, className = '' }: RevealProps) {
+export default function Reveal({ children, className = '' }: RevealProps) {
   const shouldReduceMotion = useReducedMotion()
 
   if (shouldReduceMotion) {
@@ -28,7 +28,7 @@ export default function Reveal({ children, delay = 0, className = '' }: RevealPr
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay: delay / 1000, ease: 'easeOut' }}
+      transition={{ duration: 0.3, ease: 'easeOut' }}
     >
       {children}
     </motion.div>

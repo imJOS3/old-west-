@@ -1,13 +1,17 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { track } from '@vercel/analytics'
 import { WhatsAppIcon } from './BrandIcons'
 
 /**
- * Floating WhatsApp button, always visible. On mobile it sits above the booking
- * bar. Reports a `click_whatsapp` analytics event.
+ * Floating WhatsApp button. Hidden on the booking route (where WhatsApp is the
+ * final step). Reports a `click_whatsapp` analytics event.
  */
 export default function WhatsAppFab({ href, label }: { href: string; label: string }) {
+  const pathname = usePathname()
+  if (pathname?.startsWith('/reservar')) return null
+
   return (
     <a
       href={href}
@@ -15,7 +19,7 @@ export default function WhatsAppFab({ href, label }: { href: string; label: stri
       rel="noopener noreferrer"
       aria-label={label}
       onClick={() => track('click_whatsapp', { section: 'fab' })}
-      className="group fixed bottom-24 right-5 z-50 flex items-center gap-3 md:bottom-6 md:right-6"
+      className="group fixed bottom-6 right-5 z-50 flex items-center gap-3 md:right-6"
     >
       <span className="hidden whitespace-nowrap rounded-md border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground opacity-0 -translate-x-2 transition-all group-hover:translate-x-0 group-hover:opacity-100 sm:block">
         {label}
