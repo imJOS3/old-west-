@@ -1,5 +1,7 @@
 # Barbershop Landing Template
 
+**English** · [Español](README.es.md)
+
 A fast, mobile-first, SEO-ready **landing page for barbershops**, built for one
 job: **turn visitors into bookings**. Every section on the page pushes toward a
 single call to action — reserve a cut — and the whole site is driven by **one
