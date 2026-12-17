@@ -11,7 +11,7 @@ tocar componentes).
 
 > **Demo:** https://el-corte-barberia.vercel.app _(reemplaza con la URL de tu despliegue)_
 
-![El Corte Barbería](public/images/barberia-interior.jpg)
+![El Corte Barbería — la landing en escritorio](docs/media/home-desktop.png)
 
 ---
 
@@ -71,14 +71,18 @@ y el contenido viene de la config.
 Un botón flotante de **WhatsApp** acompaña al visitante en todas las secciones
 (oculto en la página de reserva, donde WhatsApp ya es el paso final).
 
-## Un vistazo al contenido de demostración
+## Cómo se ve
 
-La plantilla incluye imágenes de ejemplo en
-[`public/images/`](public/images/) — reemplázalas por las fotos reales del local.
+Capturas reales de la plantilla en funcionamiento (contenido de demo —
+reemplázalo por el del local en [`public/images/`](public/images/)).
 
-| El equipo | Un corte |
-| --------- | -------- |
-| <img src="public/images/barberos/carlos.jpg" width="320" alt="Barbero" /> | <img src="public/images/cortes/fade-barba.jpg" width="320" alt="Fade + Barba" /> |
+| Inicio (móvil) | Flujo de reserva (móvil) |
+| -------------- | ------------------------ |
+| <img src="docs/media/home-mobile.png" width="320" alt="La landing en móvil" /> | <img src="docs/media/booking-mobile.png" width="320" alt="Flujo de reserva en móvil" /> |
+
+La galería **antes/después** por barbero:
+
+![Galería antes/después](docs/media/gallery.png)
 
 ## El embudo de reserva
 

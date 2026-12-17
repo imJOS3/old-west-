@@ -10,7 +10,7 @@ by editing that file (no component changes).
 
 > **Demo:** https://el-corte-barberia.vercel.app _(replace with your deployment URL)_
 
-![El Corte Barbería](public/images/barberia-interior.jpg)
+![El Corte Barbería — the landing on desktop](docs/media/home-desktop.png)
 
 ---
 
@@ -68,14 +68,18 @@ and content comes from the config.
 A floating **WhatsApp** button follows the visitor on every section (hidden on
 the booking page, where WhatsApp is already the final step).
 
-## A glimpse of the demo content
+## How it looks
 
-The template ships with placeholder imagery under
-[`public/images/`](public/images/) — swap it for the real shop's photos.
+Real screenshots of the running template (demo content — swap it for the shop's
+own in [`public/images/`](public/images/)).
 
-| The team | A cut |
-| -------- | ----- |
-| <img src="public/images/barberos/carlos.jpg" width="320" alt="Barber" /> | <img src="public/images/cortes/fade-barba.jpg" width="320" alt="Fade + Barba" /> |
+| Home (mobile) | Booking flow (mobile) |
+| ------------- | --------------------- |
+| <img src="docs/media/home-mobile.png" width="320" alt="Landing on mobile" /> | <img src="docs/media/booking-mobile.png" width="320" alt="Booking flow on mobile" /> |
+
+The per-barber **before/after** gallery:
+
+![Before/after gallery](docs/media/gallery.png)
 
 ## The booking funnel
 
