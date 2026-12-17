@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { siteConfig } from '@/config/site'
+import { zonedNow } from '@/lib/availability'
 import BookingFlow from '@/components/booking/BookingFlow'
 
 export const metadata: Metadata = {
@@ -10,10 +11,17 @@ export const metadata: Metadata = {
 export default async function ReservarPage({
   searchParams,
 }: {
-  searchParams: Promise<{ servicio?: string; barbero?: string }>
+  searchParams: Promise<{ servicio?: string; barbero?: string; promo?: string }>
 }) {
-  const { servicio, barbero } = await searchParams
+  const { servicio, barbero, promo } = await searchParams
   const { services, barbers, hours, contact, brand, location } = siteConfig
+
+  // Apply the promotional price only while the promo is live.
+  const todayISO = zonedNow(new Date(), hours.timezone).dateISO
+  const activePromo =
+    promo === '1' && siteConfig.promo && siteConfig.promo.expiresAt >= todayISO
+      ? siteConfig.promo
+      : null
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
@@ -40,6 +48,8 @@ export default async function ReservarPage({
         locationLabel={`${location.address}, ${location.city}`}
         initialServiceId={servicio}
         initialBarberId={barbero}
+        promoServiceId={activePromo?.serviceId}
+        promoPriceCop={activePromo?.priceCop}
       />
     </main>
   )

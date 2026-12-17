@@ -11,6 +11,8 @@ type BookingButtonProps = {
   section: string
   serviceId?: string
   barberId?: string
+  /** Adds `?promo=1` so the booking flow applies the promotional price. */
+  promo?: boolean
   variant?: ButtonVariant
   className?: string
 }
@@ -25,12 +27,14 @@ export default function BookingButton({
   section,
   serviceId,
   barberId,
+  promo,
   variant = 'primary',
   className = '',
 }: BookingButtonProps) {
   const params = new URLSearchParams()
   if (serviceId) params.set('servicio', serviceId)
   if (barberId) params.set('barbero', barberId)
+  if (promo) params.set('promo', '1')
   const query = params.toString()
   const href = `/reservar${query ? `?${query}` : ''}`
 

@@ -13,6 +13,8 @@ export type BookingDetails = {
   time: string
   customerName: string
   phone: string
+  /** Optional price line, e.g. "$ 34.000 (antes $ 40.000)". Added when present. */
+  priceLabel?: string
 }
 
 /** Build the pre-filled booking message in Colombian Spanish. */
@@ -20,9 +22,11 @@ export function buildBookingMessage(details: BookingDetails): string {
   const barber = details.barberName
     ? `con ${details.barberName}`
     : 'con cualquier barbero disponible'
+  const price = details.priceLabel ? `Precio: ${details.priceLabel}. ` : ''
   return (
     `Hola, quiero reservar ${details.serviceName} ${barber} ` +
     `el ${details.dateLabel} a las ${details.time}. ` +
+    price +
     `Soy ${details.customerName}, ${details.phone}.`
   )
 }
