@@ -1,43 +1,100 @@
 # Barbershop Landing Template
 
-A fast, mobile-first, SEO-ready **landing page for barbershops**, built to turn
-visitors into bookings. It's a **configurable template**: every piece of
-business content lives in a single file, so the same codebase can brand and
-launch any barbershop by editing one config.
+A fast, mobile-first, SEO-ready **landing page for barbershops**, built for one
+job: **turn visitors into bookings**. Every section on the page pushes toward a
+single call to action — reserve a cut — and the whole site is driven by **one
+configuration file**, so the same codebase can brand and launch any barbershop
+by editing that file (no component changes).
 
 > **Demo:** https://el-corte-barberia.vercel.app _(replace with your deployment URL)_
 
-![Hero](docs/media/hero.png)
+![El Corte Barbería](public/images/barberia-interior.jpg)
+
+---
+
+## Why it exists
+
+Most barbershops lose bookings on the phone or in DMs. This template is a
+**conversion-first landing page**: it shows the work, builds trust, and funnels
+every visitor into a guided booking that lands in WhatsApp with the message
+already written. It is **not** a CMS or a dashboard — it is a single, fast page
+designed to be read on a phone and acted on in seconds.
 
 ## Highlights
 
 - 🧩 **One-file configuration** — name, colours, fonts, services, prices,
   barbers, hours, promo, testimonials, FAQ, location, socials and SEO all live
-  in [`src/config/site.ts`](src/config/site.ts), validated with `zod`.
+  in [`src/config/site.ts`](src/config/site.ts), validated with `zod` at import
+  time (a bad config fails fast with a clear error).
 - 📅 **Booking that works on mobile** — a step-by-step flow (service → barber →
   date → time → details) with **real availability** computed from the shop's
-  hours and each service's duration, in the shop's timezone. It opens WhatsApp
-  with a prefilled message and can generate a calendar `.ics`.
+  opening hours and each service's duration, in the shop's timezone. It opens
+  WhatsApp with a prefilled message and can generate a calendar `.ics`.
 - 🎨 **Theme from config** — brand colours and fonts become CSS variables mapped
   to Tailwind utilities, so changing the config restyles the whole site.
 - ⚡ **Built for Lighthouse** — Server Components by default, `next/image`,
   `next/font`, lazy-loaded map, modern image formats, minimal client JS.
-- 🔎 **SEO & sharing** — full metadata, `HairSalon` JSON-LD, generated OG image,
-  `sitemap.xml`, `robots.txt`, web manifest and app icons.
+- 🔎 **SEO & sharing** — full metadata, `HairSalon` JSON-LD, a generated Open
+  Graph image, `sitemap.xml`, `robots.txt`, a web manifest and app icons.
 - ♿ **Accessible** — WCAG-AA minded: visible focus, labelled inputs, keyboard
-  support, accessible accordion/carousel/lightbox, honours
+  support, accessible modal/carousel/accordion, honours
   `prefers-reduced-motion`.
 - 📈 **Analytics** — Vercel Analytics + Speed Insights with custom events
   (`click_reservar`, `click_whatsapp`, `submit_reserva`).
 
-## Screenshots
+## What's on the page
 
-See [`docs/media/`](docs/media/) for the list of screenshots to capture
-(placeholders are listed there). Add them and reference here:
+The landing is a single scroll, composed of one component per section (see
+[`src/components/sections/`](src/components/sections/)). Every block is optional
+and content comes from the config.
 
-| Services & prices       | Booking flow            | Location & hours        |
-| ----------------------- | ----------------------- | ----------------------- |
-| ![](docs/media/services.png) | ![](docs/media/booking-flow.gif) | ![](docs/media/location-hours.png) |
+| Section | What it does |
+| ------- | ------------ |
+| **Hero** | Headline, subheadline and the primary "Reservar" CTA over the shop photo. |
+| **Promo** | A seasonal offer band. Auto-hides when there's no promo or once it expires. Its button carries `?promo=1` so the booking shows the promotional price. |
+| **Services** | The menu: each service with price, duration and what's included. |
+| **Why us** | Trust signals / reasons to choose the shop. |
+| **Team** | The barbers. Each card opens a profile modal with bio, experience and a link to their work. |
+| **Gallery** | Per-barber **before/after** showcase. Drag the centre handle (or the slider) to compare; the image itself stays scrollable on touch. |
+| **Venue** | A photo carousel of the physical shop. |
+| **How it works** | The booking steps, explained in three beats. |
+| **Testimonials** | A carousel of client reviews with star ratings. |
+| **Location & hours** | Address, opening hours and a lazy-loaded map. |
+| **FAQ** | Accessible accordion of common questions. |
+| **Final CTA** | A last push to book before the footer. |
+
+A floating **WhatsApp** button follows the visitor on every section (hidden on
+the booking page, where WhatsApp is already the final step).
+
+## A glimpse of the demo content
+
+The template ships with placeholder imagery under
+[`public/images/`](public/images/) — swap it for the real shop's photos.
+
+| The team | A cut |
+| -------- | ----- |
+| <img src="public/images/barberos/carlos.jpg" width="320" alt="Barber" /> | <img src="public/images/cortes/fade-barba.jpg" width="320" alt="Fade + Barba" /> |
+
+## The booking funnel
+
+Booking is the whole point, so it's worth understanding how it flows:
+
+1. Any **"Reservar"** button (or `/reservar`) opens the step-by-step flow. The
+   button can pre-select a service, a barber, or the promo via query string
+   (`?servicio=…&barbero=…&promo=1`).
+2. The visitor picks **service → barber → date → time → their details**. Dates
+   and times are **real**: only days the shop is open and slots that still fit
+   the service's duration (in `hours.timezone`) are offered.
+3. On confirm, WhatsApp opens with a **prefilled Spanish message** (service,
+   barber, date, time, name, phone — and the promo price when `?promo=1`), ready
+   to send. The visitor can also download an **`.ics`** calendar event.
+4. **Email is optional.** If `RESEND_API_KEY` + `BOOKING_NOTIFY_EMAIL` are set,
+   the shop also gets an email — but a missing/failed email never blocks the
+   booking. WhatsApp is always the source of truth.
+
+Booking logic lives in pure, tested helpers in [`src/lib/`](src/lib/)
+(`availability.ts`, `whatsapp.ts`, `ics.ts`) and the UI in
+[`src/components/booking/`](src/components/booking/).
 
 ## Tech stack
 
@@ -46,19 +103,6 @@ See [`docs/media/`](docs/media/) for the list of screenshots to capture
 - **motion** (animations), **lucide-react** (icons), **zod** (config validation)
 - **resend** (optional booking emails), **@vercel/analytics** + **speed-insights**
 - **Vitest** (unit) + **Playwright** (E2E)
-
-## Lighthouse
-
-Target: **mobile ≥ 95** in Performance, Accessibility, Best Practices and SEO.
-
-Measure against the production build:
-
-```bash
-npm run build && npm run start
-# then run Lighthouse (mobile preset) on http://localhost:3000 in an incognito window
-```
-
-_Add your scorecard to `docs/media/lighthouse.png`._
 
 ## Getting started
 
@@ -85,7 +129,8 @@ Scripts:
 ## Adapt the template
 
 Everything is in **[`src/config/site.ts`](src/config/site.ts)**. Edit it and the
-copy **and** styling follow. Values marked `// TODO: replace` are placeholders.
+copy **and** styling follow — components never hard-code business text. Values
+marked `// TODO: replace` are placeholders.
 
 ```ts
 export const siteConfig = defineSiteConfig({
@@ -100,12 +145,14 @@ export const siteConfig = defineSiteConfig({
 })
 ```
 
-- **Colours/fonts**: `brand.colors` + `brand.fonts`. Fonts must be registered in
-  [`src/app/fonts.ts`](src/app/fonts.ts) (add a `next/font` loader to offer new
-  ones). The config is validated on import, so mistakes fail fast with a clear
-  message.
-- **Images**: put them in `public/` and reference their paths in the config.
-- **Switch to an example config** (e.g. a totally different look) — see
+- **Colours & fonts** — `brand.colors` + `brand.fonts`. New fonts must first be
+  registered in [`src/app/fonts.ts`](src/app/fonts.ts) (add a `next/font`
+  loader). The schema validates on import, so typos fail fast.
+- **Images** — drop them in [`public/`](public/) and reference their paths in the
+  config (e.g. `/images/cortes/fade-barba.jpg`).
+- **Language** — code, filenames and commits are in English; all visitor-facing
+  copy is **Spanish (Colombia)**.
+- **A different look** — switch to a bundled example config; see
   [`src/config/examples/README.md`](src/config/examples/README.md).
 
 ## Environment variables
@@ -126,9 +173,19 @@ the booking still succeeds via WhatsApp.
 ## Testing
 
 ```bash
-npm run test        # unit tests (availability, WhatsApp link, ICS, config)
+npm run test             # unit tests (availability, WhatsApp link, ICS, config)
 npx playwright install   # once, to download browsers
-npm run test:e2e    # mobile booking flow end-to-end
+npm run test:e2e         # mobile booking flow end-to-end
+```
+
+## Lighthouse
+
+Target: **mobile ≥ 95** in Performance, Accessibility, Best Practices and SEO.
+Measure against the production build:
+
+```bash
+npm run build && npm run start
+# then run Lighthouse (mobile preset) on http://localhost:3000 in an incognito window
 ```
 
 ## Deploy (Vercel)
@@ -148,6 +205,7 @@ src/
   config/       schema.ts (zod), site.ts (active config), examples/
   lib/          pure logic: availability, whatsapp, ics, theme, format, structured-data (+ tests)
 e2e/            Playwright specs
+public/images/  demo imagery (shop, barbers, before/after cuts)
 ```
 
 ## License
